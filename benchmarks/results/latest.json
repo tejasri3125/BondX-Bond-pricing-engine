@@ -1,0 +1,104 @@
+{
+  "config" : {
+    "portfolioSize" : 2000,
+    "trials" : 5,
+    "warmupPasses" : 1,
+    "threadCounts" : [ 1, 2, 4, 8 ]
+  },
+  "environment" : {
+    "javaVersion" : "21.0.12.1",
+    "jvm" : "OpenJDK 64-Bit Server VM",
+    "os" : "Windows 11 10.0",
+    "arch" : "amd64",
+    "availableProcessors" : 8,
+    "maxHeapMb" : 3904,
+    "timestampUtc" : "2026-12-06T05:58:25.883948200Z",
+    "seed" : 20261206
+  },
+  "latency" : [ {
+    "workload" : "YIELD_TO_PRICE",
+    "samples" : 2000,
+    "p50Micros" : 685.6,
+    "p90Micros" : 4295.4,
+    "p99Micros" : 14135.8,
+    "p999Micros" : 18825.1,
+    "maxMicros" : 60064.5,
+    "meanMicros" : 1661.69965
+  }, {
+    "workload" : "PRICE_TO_YIELD",
+    "samples" : 2000,
+    "p50Micros" : 1429.4,
+    "p90Micros" : 6970.8,
+    "p99Micros" : 21126.8,
+    "p999Micros" : 30450.8,
+    "maxMicros" : 41298.5,
+    "meanMicros" : 2824.7102999999997
+  }, {
+    "workload" : "CURVE_TO_PRICE",
+    "samples" : 1200,
+    "p50Micros" : 2665.5,
+    "p90Micros" : 12661.5,
+    "p99Micros" : 29998.3,
+    "p999Micros" : 77329.2,
+    "maxMicros" : 99254.1,
+    "meanMicros" : 5090.109916666667
+  } ],
+  "scaling" : [ {
+    "threads" : 1,
+    "trials" : 5,
+    "meanOpsPerSec" : 337.26165380545865,
+    "stdDevOpsPerSec" : 4.5938328320932325,
+    "ci95Low" : 331.55765696408247,
+    "ci95High" : 342.96565064683483,
+    "speedup" : 1.0,
+    "efficiency" : 1.0,
+    "trialOpsPerSec" : [ 335.6908228440022, 342.7684755078985, 336.61942903050056, 340.3993139251828, 330.830227719709 ],
+    "resultHash" : "9bdd4c3ef8db1d0b"
+  }, {
+    "threads" : 2,
+    "trials" : 5,
+    "meanOpsPerSec" : 637.159322443853,
+    "stdDevOpsPerSec" : 23.5072030547258,
+    "ci95Low" : 607.9712747123366,
+    "ci95High" : 666.3473701753693,
+    "speedup" : 1.8892136572733025,
+    "efficiency" : 0.9446068286366512,
+    "trialOpsPerSec" : [ 657.687500376115, 621.5315045929003, 638.975451425773, 661.3588868298215, 606.243268994655 ],
+    "resultHash" : "9bdd4c3ef8db1d0b"
+  }, {
+    "threads" : 4,
+    "trials" : 5,
+    "meanOpsPerSec" : 957.639411964417,
+    "stdDevOpsPerSec" : 154.4991673513425,
+    "ci95Low" : 765.8033581118113,
+    "ci95High" : 1149.4754658170227,
+    "speedup" : 2.8394553639851643,
+    "efficiency" : 0.7098638409962911,
+    "trialOpsPerSec" : [ 711.0007132403655, 909.358219072852, 1071.1878793377552, 1009.7427554112745, 1086.9074927598374 ],
+    "resultHash" : "9bdd4c3ef8db1d0b"
+  }, {
+    "threads" : 8,
+    "trials" : 5,
+    "meanOpsPerSec" : 1470.5255230279088,
+    "stdDevOpsPerSec" : 128.89946415288748,
+    "ci95Low" : 1310.475699001524,
+    "ci95High" : 1630.5753470542936,
+    "speedup" : 4.360191876056406,
+    "efficiency" : 0.5450239845070507,
+    "trialOpsPerSec" : [ 1379.845915366323, 1308.8525551419582, 1475.273095179014, 1567.6569790952158, 1620.9990703570331 ],
+    "resultHash" : "9bdd4c3ef8db1d0b"
+  } ],
+  "deterministicAcrossThreadCounts" : true,
+  "ablation" : {
+    "bonds" : 582,
+    "flowsTotal" : 28146,
+    "naiveMicrosPerBond" : 1691.2376288659796,
+    "optimizedMicrosPerBond" : 291.82852233676977,
+    "speedup" : 5.795312998618734,
+    "resultsAgree" : true,
+    "maxAbsDifference" : "8.2E-30"
+  },
+  "batchErrors" : 0,
+  "totalMillis" : 112546,
+  "methodology" : "Custom harness (not JMH). Synthetic portfolio from RandomBondGenerator(seed 20261206): all conventions, tenors up to 40y. Curve workload uses the real Treasury par curve of 2026-12-03. Warm-up passes precede every timed run; every result is consumed."
+}

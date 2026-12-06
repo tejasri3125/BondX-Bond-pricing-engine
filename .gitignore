@@ -1,0 +1,11 @@
+target/
+out/
+src/frontend/node_modules/
+src/frontend/dist/
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# benchmark history: keep the committed latest run, ignore ad-hoc ones
+benchmarks/results/benchmark-*.json
