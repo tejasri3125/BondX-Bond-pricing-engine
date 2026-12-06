@@ -1,7 +1,7 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
 **Candidate Name:** [Full Name]
 **Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [URL]
+**GitHub Repository Link:** https://github.com/tejasri3125/BondX-Bond-pricing-engine
 **Target Commit Hash:** [SHA]
 
 ## 1. Problem Definition
@@ -22,7 +22,8 @@ once, at output. No lookup or holiday tables.
 ## 3. User Interface Design
 
 A responsive React/TypeScript dashboard (light and dark) with eight pages. Chart colours are validated for
-colour-vision deficiency, every chart has a table view, and all figures come live from the API.
+colour-vision deficiency, every chart has a table view, and all figures come live from the API. Live demo:
+https://bondx-bond-pricing-engine.onrender.com
 
 ## 4. System Architecture & Technical Approach
 
@@ -97,5 +98,5 @@ my direction and review. [Add any other tools used.]
 3. **Flawed test:** the derivative check used ±1 bp differences at tight tolerance and failed on long bonds
    (O(h²) truncation). Fixed with h = 1e-9.
 
-**Not verified:** the Docker image build, because Docker was unavailable locally. The images are pinned by
-digest, and the jar was built and tested locally.
+**Docker:** unavailable locally; the digest-pinned Dockerfile was verified by Render, which builds and runs the
+live demo (startup self-check passed there).

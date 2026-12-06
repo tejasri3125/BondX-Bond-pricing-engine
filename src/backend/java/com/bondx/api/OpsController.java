@@ -66,16 +66,23 @@ public class OpsController {
         return benchmark.run(config);
     }
 
+    /** The latest benchmark run by this server process (204 if none since startup). */
     @GetMapping("/benchmark/latest")
     public ResponseEntity<BenchmarkService.Report> latestBenchmark() {
         BenchmarkService.Report r = benchmark.latest();
-        if (r == null) {
-            r = lastCommandLineRun();
-        }
         return r == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(r);
     }
 
-    /** The most recent command-line benchmark (benchmarks/results/latest.json), if one exists on disk. */
+    /**
+     * The recorded command-line benchmark (benchmarks/results/latest.json) shipped with the build, 204 if absent.
+     * Served separately from /benchmark/latest so the UI can label it as a recorded run on another machine.
+     */
+    @GetMapping("/benchmark/recorded")
+    public ResponseEntity<BenchmarkService.Report> recordedBenchmark() {
+        BenchmarkService.Report r = lastCommandLineRun();
+        return r == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(r);
+    }
+
     private BenchmarkService.Report lastCommandLineRun() {
         Path file = benchmarkDir.resolve("latest.json");
         if (!Files.isRegularFile(file)) {

@@ -36,6 +36,8 @@ WORKDIR /app
 RUN groupadd --system bondx && useradd --system --gid bondx --home /app bondx \
     && mkdir -p /app/out /app/benchmarks/results && chown -R bondx:bondx /app
 COPY --from=backend --chown=bondx:bondx /build/target/bondx.jar /app/bondx.jar
+# The recorded benchmark run, shown on the Performance page labelled as a recorded run (GET /benchmark/recorded).
+COPY --chown=bondx:bondx benchmarks/results/latest.json /app/benchmarks/results/latest.json
 USER bondx
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError"
 EXPOSE 8080

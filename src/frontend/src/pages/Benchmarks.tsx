@@ -26,6 +26,7 @@ function CiBar({ x, y, width, height, payload, fill, whisker }: CiBarProps & { f
 export function BenchmarkPage() {
   const t = useChartTheme();
   const [report, setReport] = useState<BenchmarkReport>();
+  const [recorded, setRecorded] = useState(false);
   const [size, setSize] = useState('1000');
   const [trials, setTrials] = useState('3');
   const [busy, setBusy] = useState(false);
@@ -33,7 +34,14 @@ export function BenchmarkPage() {
   const [error, setError] = useState<unknown>(null);
 
   useEffect(() => {
-    api.latestBenchmark().then((r) => setReport(r ?? undefined)).catch(setError).finally(() => setLoaded(true));
+    // Prefer a run made by this server; otherwise show the recorded command-line run shipped with the build.
+    api.latestBenchmark()
+      .then(async (live) => {
+        if (live) { setReport(live); return; }
+        const rec = await api.recordedBenchmark();
+        if (rec) { setReport(rec); setRecorded(true); }
+      })
+      .catch(setError).finally(() => setLoaded(true));
   }, []);
 
   async function run() {
@@ -41,6 +49,7 @@ export function BenchmarkPage() {
     setError(null);
     try {
       setReport(await api.benchmark({ portfolioSize: Number(size), trials: Number(trials), warmupPasses: 1 }));
+      setRecorded(false);
     } catch (e) { setError(e); } finally { setBusy(false); }
   }
 
@@ -51,7 +60,7 @@ export function BenchmarkPage() {
   return (
     <div className="space-y-5">
       <PageHeader title="Performance Benchmarks"
-        description="Measured on this machine by the running engine; nothing on this page is precomputed. The command-line benchmark (scripts/benchmark) runs the same code with larger defaults and writes benchmarks/results/."
+        description="Run benchmark measures this server live. Until you do, the page shows the recorded command-line run (scripts/benchmark, larger defaults), clearly labelled as recorded."
         actions={<>
           <div className="w-28"><Field label="Bonds"><Input type="number" min={100} max={20000} value={size} onChange={(e) => setSize(e.target.value)} /></Field></div>
           <div className="w-20"><Field label="Trials"><Input type="number" min={1} max={20} value={trials} onChange={(e) => setTrials(e.target.value)} /></Field></div>
@@ -60,7 +69,12 @@ export function BenchmarkPage() {
       <ErrorBanner error={error} />
 
       {!r ? <Card><Empty>{loaded ? 'No benchmark has been run yet. Run one here, or use the command-line benchmark.' : 'Loading…'}</Empty></Card> : <>
-        <Card title="Run summary" subtitle={`${r.environment.timestampUtc} · seed ${r.environment.seed} · ${fmtInt(r.totalMillis)} ms total`}>
+        {recorded && (
+          <div role="note" className="rounded-md border border-slate-300 bg-white px-3 py-2 text-[13px] text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+            <span className="font-semibold">Recorded run, not this server.</span> These are the submitted results from <span className="font-mono text-xs">benchmarks/results/latest.json</span>, measured on the machine listed below. Press <span className="font-medium">Run benchmark</span> to measure this server live.
+          </div>
+        )}
+        <Card title={recorded ? "Run summary · recorded" : "Run summary · this server"} subtitle={`${r.environment.timestampUtc} · seed ${r.environment.seed} · ${fmtInt(r.totalMillis)} ms total`}>
           <StatGrid cols={5}>
             <Stat label="Portfolio" value={fmtInt(r.config.portfolioSize)} sub={`${r.config.trials} trials · ${r.config.warmupPasses} warm-up`} />
             <Stat label="Peak throughput" value={`${fmtInt(Math.max(...r.scaling.map((s) => s.meanOpsPerSec)))}/s`} sub="bonds priced + full risk" />

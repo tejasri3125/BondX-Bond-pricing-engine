@@ -54,6 +54,7 @@ export const api = {
   benchmark: (cfg: { portfolioSize: number; trials: number; warmupPasses: number; threadCounts?: number[] }) =>
     request<BenchmarkReport>('/api/v1/benchmark/run', json(cfg)),
   latestBenchmark: () => request<BenchmarkReport | undefined>('/api/v1/benchmark/latest'),
+  recordedBenchmark: () => request<BenchmarkReport | undefined>('/api/v1/benchmark/recorded'),
   parity: () => request<ParityReport>('/api/v1/verification/treasury'),
   invariants: (seed: number, count: number) => request<InvariantReport>('/api/v1/verification/invariants', json({ seed, count })),
   system: () => request<SystemInfo>('/api/v1/system/info'),

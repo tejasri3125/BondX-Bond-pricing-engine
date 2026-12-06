@@ -1,7 +1,8 @@
 .git
 target
 out
-benchmarks/results
+benchmarks/results/*
+!benchmarks/results/latest.json
 src/frontend/node_modules
 src/frontend/dist
 **/*.log

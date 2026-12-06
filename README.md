@@ -5,6 +5,9 @@ TypeScript analytics front end. It prices fixed-rate and zero-coupon bonds from 
 real U.S. Treasury curve, and computes duration, convexity, DV01, key-rate durations and demand elasticity. It
 also prices portfolios concurrently, with bit-identical results at any thread count.
 
+**Live demo:** https://bondx-bond-pricing-engine.onrender.com (Render free tier, built from this repository's
+Dockerfile; the first request after idle takes 30–60 s while the service wakes up).
+
 **Correctness evidence, all reproducible with one command:**
 - **Treasury auctions:** all 249 note and bond auctions (2024–2026) reproduce the price Treasury published, to
   6 dp, and the accrued interest per 1,000. All 971 bill auctions reproduce their published price. Matches are
@@ -260,7 +263,7 @@ summarizes the numbers.
 | POST | `/market/bootstrap`, `/market/bootstrap-csv` | Bootstrap a custom curve (JSON or CSV upload) |
 | POST | `/demand/elasticity` · GET `/demand/sample-bids` | Demand analytics (the sample is synthetic) |
 | POST | `/batch/price`, `/batch/price-csv`, `/batch/price-csv/export` · GET `/batch/template`, `/batch/sample` | Batch pricing |
-| POST | `/benchmark/run` · GET `/benchmark/latest` | Benchmarks |
+| POST | `/benchmark/run` · GET `/benchmark/latest`, `/benchmark/recorded` | Run a benchmark; this server's latest run; the recorded submission run |
 | GET | `/verification/treasury` · POST `/verification/invariants` | Parity report; invariants on a chosen seed |
 | GET | `/system/info`, `/reference/conventions` | Startup evaluation status; supported conventions |
 
@@ -290,6 +293,8 @@ curl -s localhost:8080/api/v1/pricing/price -H 'Content-Type: application/json' 
   data is not public.
 - **Speed cost of precision:** decimal128 arithmetic is roughly two orders of magnitude slower than `double`.
   This was chosen deliberately for exactness and reproducibility; see `SUBMISSION.md` §7.
-- **Docker:** the Dockerfile was written against image digests resolved from Docker Hub, but Docker was not
-  available on the development machine, so **the image build was not executed locally**. The jar it packages
-  is built and tested by the same Maven command used locally.
+- **Docker:** Docker was not available on the development machine. The image build was verified by Render,
+  which built and ran this Dockerfile for the live demo; there, the startup self-check passed (parity 249/249
+  and 971/971, 16,850 invariant checks with 0 failures) in about 2 minutes on one shared CPU.
+- **Benchmarks on the live demo:** the Performance page shows the recorded laptop run, labelled as such.
+  Pressing "Run benchmark" there measures Render's single shared CPU, so the numbers will be much lower.
