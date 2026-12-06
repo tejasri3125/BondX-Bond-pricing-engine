@@ -4,16 +4,17 @@ import { useAppState } from '../state/AppState';
 /**
  * Chart palette. Categorical slots are assigned in fixed order (never cycled) and were validated with the dataviz
  * palette checker: light against #ffffff, dark against slate-900 #0f172a (lightness band, chroma, adjacent CVD
- * separation, normal-vision floor). Light slots 3 and 5 are below 3:1 contrast, so every chart ships a legend
+ * separation, normal-vision floor). Grid, axis and tick inks were darkened (light) / lightened (dark) for
+ * higher contrast; the series colours are unchanged. Light slots 3 and 5 are below 3:1 contrast, so every chart ships a legend
  * and a table view of the same numbers.
  */
 const LIGHT = {
   series: ['#1f5fbf', '#0f9f78', '#f47230', '#6a4ce2', '#ee7fac'],
-  grid: '#e2e8f0', axis: '#cbd5e1', tick: '#64748b', text: '#0f172a', surface: '#ffffff', muted: '#94a3b8',
+  grid: '#d3dbe5', axis: '#94a3b8', tick: '#475569', text: '#0f172a', surface: '#ffffff', muted: '#64748b',
 };
 const DARK = {
   series: ['#4f8fe8', '#14b88c', '#e76624', '#9887ef', '#e24d8b'],
-  grid: '#1e293b', axis: '#334155', tick: '#94a3b8', text: '#e2e8f0', surface: '#0f172a', muted: '#64748b',
+  grid: '#2b3a50', axis: '#526177', tick: '#c3cddb', text: '#f1f5f9', surface: '#0f172a', muted: '#8b98ab',
 };
 
 export function useChartTheme() {

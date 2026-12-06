@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useAppState } from '../state/AppState';
 import { cx } from './ui';
 
@@ -23,14 +23,27 @@ export function Layout({ route, onNavigate, children, curveDate }: {
   const groups = [...new Set(ROUTES.map((r) => r.group))];
   const current = ROUTES.find((r) => r.key === route);
 
+  // The sidebar is a drawer on every screen size, closed by default; Escape closes it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const logo = <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden><rect width="32" height="32" rx="6" fill="#12305a" /><path d="M8 22 L14 14 L18 18 L24 9" stroke="#10b981" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
   const nav = (
-    <nav className="flex h-full flex-col bg-navy-900 text-slate-300">
+    <nav className="on-dark flex h-full flex-col bg-navy-900 text-slate-300" aria-label="Main navigation">
       <div className="flex h-14 items-center gap-2.5 border-b border-white/10 px-5">
-        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden><rect width="32" height="32" rx="6" fill="#12305a" /><path d="M8 22 L14 14 L18 18 L24 9" stroke="#10b981" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        <div>
+        {logo}
+        <div className="flex-1">
           <div className="text-[15px] font-semibold tracking-tight text-white">BondX</div>
           <div className="-mt-0.5 text-[10px] uppercase tracking-[0.14em] text-slate-400">Pricing &amp; Analytics</div>
         </div>
+        <button onClick={() => setOpen(false)} className="rounded p-1 text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Close navigation">
+          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor"><path d="M5.3 4 10 8.6 14.7 4 16 5.3 11.4 10l4.6 4.7-1.3 1.3L10 11.4 5.3 16 4 14.7 8.6 10 4 5.3 5.3 4Z" /></svg>
+        </button>
       </div>
       <div className="flex-1 overflow-y-auto px-3 py-4">
         {groups.map((g) => (
@@ -56,9 +69,8 @@ export function Layout({ route, onNavigate, children, curveDate }: {
 
   return (
     <div className="flex h-full">
-      <aside className="hidden w-60 shrink-0 lg:block">{nav}</aside>
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40" role="dialog" aria-modal="true">
           <div className="absolute inset-0 bg-slate-950/50" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 w-64">{nav}</aside>
         </div>
@@ -66,11 +78,14 @@ export function Layout({ route, onNavigate, children, curveDate }: {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 dark:border-slate-800 dark:bg-slate-900 lg:px-6">
           <div className="flex items-center gap-3">
-            <button className="rounded p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800" onClick={() => setOpen(true)} aria-label="Open navigation">
+            <button className="rounded p-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open}>
               <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor"><path d="M3 5h14v2H3V5Zm0 4h14v2H3V9Zm0 4h14v2H3v-2Z" /></svg>
             </button>
+            <a href="#/overview" onClick={() => onNavigate('overview')} className="flex items-center gap-2" aria-label="BondX home">
+              {logo}<span className="hidden text-[15px] font-semibold tracking-tight text-slate-900 sm:inline dark:text-white">BondX</span>
+            </a>
             <div className="text-[13px] text-slate-500 dark:text-slate-400">
-              <span className="hidden sm:inline">BondX / </span><span className="font-medium text-slate-800 dark:text-slate-100">{current?.label}</span>
+              <span className="hidden sm:inline">/ </span><span className="font-medium text-slate-800 dark:text-slate-100">{current?.label}</span>
             </div>
           </div>
           <div className="flex items-center gap-3">

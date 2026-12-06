@@ -22,3 +22,31 @@ body {
 .recharts-cartesian-axis-tick-value { font-variant-numeric: tabular-nums; }
 .recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
 ::selection { background: rgba(16, 185, 129, 0.25); }
+
+/*
+ * Contrast boost (+50%): the slate steps used for text, borders and dividers are pushed further from the
+ * background in each mode. Hue and chroma are unchanged; only lightness moves. Page and card backgrounds
+ * (slate-50, white, slate-900/950) are untouched, so the overall look stays the same, just crisper.
+ */
+:root {
+  --color-slate-100: oklch(95.5% 0.007 247.896);
+  --color-slate-200: oklch(85% 0.013 255.508);
+  --color-slate-300: oklch(75.5% 0.022 252.894);
+  --color-slate-400: oklch(60% 0.04 256.788);
+  --color-slate-500: oklch(45.5% 0.046 257.417);
+  --color-slate-600: oklch(37% 0.043 257.281);
+  --color-slate-700: oklch(30% 0.044 257.287);
+}
+/* Dark mode, and the always-dark sidebar in both modes: lighter text steps, more visible borders. */
+.dark, .on-dark {
+  --color-slate-100: oklch(98.5% 0.007 247.896);
+  --color-slate-200: oklch(95% 0.013 255.508);
+  --color-slate-300: oklch(91% 0.022 252.894);
+  --color-slate-400: oklch(81% 0.04 256.788);
+  --color-slate-500: oklch(69% 0.046 257.417);
+  --color-slate-600: oklch(56% 0.043 257.281);
+  --color-slate-700: oklch(46% 0.044 257.287);
+}
+.dark {
+  --color-slate-800: oklch(35.5% 0.041 260.031);
+}
